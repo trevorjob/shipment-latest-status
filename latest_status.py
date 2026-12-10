@@ -13,7 +13,7 @@ class ScanEvent:
     time: datetime
 
 
-# Speed: one pass, O(n) time. Memory grows with the number of shipments, not events, so it works on a stream;
+# Speed: one pass, O(n) time. Memory is O(number of shipments), not O(number of events), so it works on a stream;
 # at a scale one machine can't hold, partition by shipment ID and run this per partition.
 def latest_status(events):
     best = {}
